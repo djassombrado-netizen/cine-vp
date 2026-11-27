@@ -1,107 +1,372 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0d">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="description" content="Cine VP — filmes e séries gratuitos com conteúdo autorizado.">
 <title>Cine VP</title>
 <style>
-:root{--bg:#0d0d0f;--panel:#18181c;--muted:#aaa;--red:#e50914;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#101010f2;backdrop-filter:blur(12px);padding:15px 4%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #28282d}
-.logo{font-size:26px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--red)}
-nav{display:flex;gap:15px}nav button,.chip,.watch,.fav{border:0;cursor:pointer;font-weight:700}
-nav button{background:transparent;color:#ddd;font-size:13px}
-main{max-width:1200px;margin:auto;padding:0 4% 60px}
-.hero{margin:22px 0 28px;min-height:280px;border-radius:14px;padding:28px;display:flex;align-items:end;background:linear-gradient(90deg,#080808 0%,#080808d9 45%,#08080830 100%),linear-gradient(135deg,#5e080d,#18090d 55%,#260d12);position:relative;overflow:hidden}
-.hero:after{content:"▶";position:absolute;right:8%;top:16%;font-size:150px;color:#ffffff12}
-.hero-content{position:relative;z-index:1;max-width:520px}.eyebrow{color:#ff4a52;font-size:12px;font-weight:800;letter-spacing:2px}
-h1{font-size:clamp(30px,7vw,52px);margin:8px 0}.hero p{color:#ddd;line-height:1.5;max-width:440px}
-.primary{background:var(--red);color:#fff;border:0;border-radius:5px;padding:12px 18px;font-weight:800;cursor:pointer}
-.searchbar{display:flex;gap:10px;margin:20px 0}.searchbar input{flex:1;min-width:0;background:#202025;border:1px solid #38383f;color:white;border-radius:6px;padding:13px;font-size:15px}
-.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 16px}.chip{white-space:nowrap;background:#242429;color:#eee;border-radius:20px;padding:9px 14px}.chip.active{background:var(--red)}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}.section-title h2{font-size:21px;margin:0}.hint{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid #29292f}
-.poster{height:155px;display:flex;align-items:end;padding:12px;background:linear-gradient(145deg,#3c1118,#111 65%);position:relative}
-.poster:before{content:"CINE VP";position:absolute;top:12px;left:12px;font-size:10px;font-weight:900;letter-spacing:2px;color:#ffffff90}
-.poster .symbol{font-size:42px;font-weight:900;color:#ffffff28;margin-left:auto}
-.card-body{padding:12px}.card h3{font-size:15px;margin:0 0 5px}.meta{color:#aaa;font-size:12px;margin-bottom:10px}
-.actions{display:flex;gap:7px}.watch{background:var(--red);color:white;border-radius:4px;padding:9px 10px;flex:1}.fav{background:#303037;color:white;border-radius:4px;padding:8px 10px}
-.tag{display:inline-block;color:#ffb8bc;font-size:10px;margin-bottom:7px}
-.notice{background:#19191e;border-left:3px solid var(--red);padding:13px;border-radius:5px;color:#ccc;font-size:12px;line-height:1.5;margin-top:24px}
-footer{text-align:center;color:#777;font-size:12px;padding:30px 10px;border-top:1px solid #25252a}
-dialog{width:min(94%,760px);border:1px solid #444;background:#111;color:white;border-radius:12px;padding:15px}
-dialog::backdrop{background:#000d}.player-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.close{background:#333;color:white;border:0;border-radius:5px;padding:8px 12px}
-video{width:100%;background:#000;border-radius:7px;max-height:65vh}.credits{font-size:12px;color:#bbb;line-height:1.5}
-.empty{color:#aaa;padding:25px;text-align:center;grid-column:1/-1}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:210px}.hero{min-height:350px}}
+:root {
+ --bg:#0b0b0d;
+ --panel:#19191e;
+ --red:#ed1028;
+ --white:#fff;
+ --muted:#aaa;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:white;
+ font-family:Arial,Helvetica,sans-serif;
+ padding-bottom:35px;
+}
+header{
+ position:sticky;top:0;z-index:5;
+ background:#101010f5;
+ padding:17px 16px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #292929;
+}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:var(--red)}
+nav button{
+ background:none;border:0;color:white;
+ font-size:14px;padding:8px;cursor:pointer;
+}
+button{cursor:pointer}
+.hero{
+ margin:20px 14px;padding:28px 22px;
+ border-radius:17px;
+ background:linear-gradient(120deg,#28090f,#090909 75%);
+ border:1px solid #48101a;
+ min-height:260px;display:flex;
+ flex-direction:column;justify-content:center;
+}
+.hero small{color:#ff5264;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:34px;margin:15px 0}
+.hero p{color:#ccc;line-height:1.6}
+.primary{
+ background:var(--red);color:white;border:0;
+ border-radius:8px;padding:14px 20px;
+ font-weight:bold;font-size:15px;
+ width:max-content;
+}
+.search{padding:0 14px;margin:20px 0}
+.search input{
+ width:100%;padding:17px;border-radius:9px;
+ background:#202024;border:1px solid #38383d;
+ color:white;font-size:16px;outline:none;
+}
+.filters{
+ display:flex;gap:9px;overflow-x:auto;
+ padding:5px 14px 15px;
+}
+.filters button{
+ border:0;border-radius:25px;padding:12px 19px;
+ color:white;background:#252529;white-space:nowrap;
+}
+.filters button.active{background:var(--red)}
+.section{padding:10px 14px}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:15px;
+}
+.section h2{font-size:22px;margin:10px 0}
+.count{color:#aaa;font-size:13px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+.card{
+ background:var(--panel);border-radius:11px;
+ overflow:hidden;border:1px solid #303036;
+}
+.poster{
+ height:190px;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ padding:12px;position:relative;
+ background:linear-gradient(145deg,#46101b,#111);
+}
+.poster .symbol{font-size:55px}
+.poster .tag{
+ position:absolute;top:9px;left:9px;
+ background:#e51028;padding:5px 8px;
+ font-size:10px;border-radius:4px;
+}
+.info{padding:12px}
+.info h3{font-size:16px;margin:0 0 7px}
+.info p{font-size:12px;color:#aaa;margin:0 0 12px}
+.actions{display:flex;gap:7px}
+.actions button{
+ flex:1;padding:10px 5px;border:0;
+ border-radius:6px;font-weight:bold;
+ font-size:12px;
+}
+.watch{background:var(--red);color:white}
+.fav{background:#34343a;color:white}
+.empty{
+ text-align:center;color:#aaa;padding:35px 10px;
+ grid-column:1/-1;
+}
+footer{
+ text-align:center;color:#777;font-size:12px;
+ padding:35px 15px;line-height:1.8;
+}
+.modal{
+ display:none;position:fixed;inset:0;
+ z-index:20;background:#000e;
+ align-items:center;justify-content:center;
+ padding:15px;
+}
+.modal.show{display:flex}
+.modal-content{
+ background:#17171b;border:1px solid #444;
+ border-radius:13px;width:100%;max-width:600px;
+ max-height:90vh;overflow:auto;padding:18px;
+}
+.modal-top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:15px;
+}
+.close{
+ background:#333;color:white;border:0;
+ border-radius:7px;padding:9px 13px;
+}
+video{width:100%;border-radius:8px;background:#000}
+.modal-content p{color:#ccc;line-height:1.6}
+.link{
+ color:#ff6675;display:inline-block;margin-top:12px;
+}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero{padding:45px}
+ .poster{height:230px}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">CINE <span>VP</span></div>
-  <nav><button onclick="showAll()">INÍCIO</button><button onclick="showFavorites()">♡ FAVORITOS</button></nav>
-</header>
-<main>
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">SEU CINEMA COMEÇA AQUI</div>
-      <h1>Filmes e séries<br>em um só lugar.</h1>
-      <p>Descubra histórias, explore categorias e assista a conteúdos gratuitos disponibilizados legalmente.</p>
-      <button class="primary" onclick="playMovie()">▶ ASSISTIR AGORA</button>
-    </div>
-  </section>
-  <div class="searchbar"><input id="search" type="search" placeholder="Buscar filmes e séries..." aria-label="Buscar" oninput="render()"></div>
-  <div class="filters" id="filters">
-    <button class="chip active" data-cat="Todos" onclick="setCategory('Todos',this)">Todos</button>
-    <button class="chip" data-cat="Animação" onclick="setCategory('Animação',this)">Animação</button>
-    <button class="chip" data-cat="Aventura" onclick="setCategory('Aventura',this)">Aventura</button>
-    <button class="chip" data-cat="Fantasia" onclick="setCategory('Fantasia',this)">Fantasia</button>
-    <button class="chip" data-cat="Séries" onclick="setCategory('Séries',this)">Séries</button>
-  </div>
-  <div class="section-title"><h2 id="listTitle">Em destaque</h2><span class="hint" id="count"></span></div>
-  <section class="grid" id="catalog"></section>
-  <div class="notice"><b>Sobre os conteúdos:</b> esta versão inicial contém um curta da Blender Foundation liberado sob licença Creative Commons CC BY 3.0. O crédito e os créditos finais devem ser preservados. Os demais espaços são demonstrações e serão preenchidos somente com obras próprias, de domínio público ou autorizadas.</div>
-</main>
-<footer> CINE VP • Projeto independente de entretenimento<br>Não afiliado a serviços de streaming.</footer>
 
-<dialog id="player">
-  <div class="player-head"><b id="playerTitle">Assistir</b><button class="close" onclick="document.getElementById('player').close()">FECHAR ✕</button></div>
-  <video id="video" controls playsinline preload="metadata">
-    <source src="https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4" type="video/mp4">
-    Seu navegador não conseguiu carregar este vídeo.
-  </video>
-  <p class="credits">Big Buck Bunny (2008) — © copyright 2008, Blender Foundation / www.bigbuckbunny.org. Licenciado sob Creative Commons Atribuição 3.0 (CC BY 3.0). Obra original e créditos: <a href="https://peach.blender.org/about/" target="_blank" rel="noopener" style="color:#ff777d">peach.blender.org/about</a>.</p>
-</dialog>
+<header>
+ <div class="logo">CINE <span>VP</span></div>
+ <nav>
+  <button onclick="setPage('inicio')">INÍCIO</button>
+  <button onclick="setPage('favoritos')">♡ FAVORITOS</button>
+ </nav>
+</header>
+
+<section class="hero">
+ <small>SEU CINEMA COMEÇA AQUI</small>
+ <h1>Filmes e séries em um só lugar.</h1>
+ <p>Descubra histórias, explore categorias e assista a conteúdos gratuitos disponibilizados legalmente.</p>
+ <button class="primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">▶ ASSISTIR AGORA</button>
+</section>
+
+<div class="search">
+ <input id="search" type="search" placeholder="Buscar filmes e séries..." oninput="render()">
+</div>
+
+<div class="filters" id="filters">
+ <button class="active" onclick="setCategory('Todos',this)">Todos</button>
+ <button onclick="setCategory('Animação',this)">Animação</button>
+ <button onclick="setCategory('Aventura',this)">Aventura</button>
+ <button onclick="setCategory('Fantasia',this)">Fantasia</button>
+ <button onclick="setCategory('Ficção científica',this)">Ficção científica</button>
+ <button onclick="setCategory('Séries',this)">Séries</button>
+</div>
+
+<main id="catalogo">
+ <section class="section">
+  <div class="section-head">
+   <h2 id="heading">Em destaque</h2>
+   <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+ </section>
+</main>
+
+<footer>
+ <div class="logo">CINE <span>VP</span></div>
+ Seu entretenimento começa aqui.<br>
+ Conteúdos com autorização de exibição.<br>
+ © 2026 Cine VP
+</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <div class="modal-top">
+   <strong id="modalTitle">Assistir</strong>
+   <button class="close" onclick="closeModal()">FECHAR ✕</button>
+  </div>
+  <div id="playerArea"></div>
+  <p id="modalDescription"></p>
+  <small id="credits" style="color:#aaa"></small>
+ </div>
+</div>
+
 <script>
-const movies=[
- {id:1,title:"Big Buck Bunny",year:"2008",type:"Curta • 10 min",category:"Animação",desc:"Um curta de animação da Blender Foundation, disponível sob licença CC BY 3.0.",play:true,symbol:"🐰"},
- {id:2,title:"Sintel",year:"2010",type:"Curta • Fantasia",category:"Fantasia",desc:"Espaço reservado para conteúdo autorizado.",play:false,symbol:"🐉"},
- {id:3,title:"Elephants Dream",year:"2006",type:"Curta • Ficção",category:"Aventura",desc:"Espaço reservado para conteúdo autorizado.",play:false,symbol:"🐘"},
- {id:4,title:"Séries em breve",year:"Novidades",type:"Séries e episódios",category:"Séries",desc:"Em breve: séries com autorização de exibição.",play:false,symbol:"▶"}
+const movies = [
+ {
+  id:1,
+  title:"Big Buck Bunny",
+  type:"Filme",
+  category:"Animação",
+  year:"2008",
+  symbol:"🐰",
+  description:"Um coelho gigante e gentil tem seu passeio interrompido por pequenos roedores. Uma divertida animação produzida pela Blender Foundation.",
+  video:"https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+  source:"https://peach.blender.org/",
+  credits:"© 2008 Blender Foundation. Licença Creative Commons Attribution 3.0. Consulte peach.blender.org/about/."
+ },
+ {
+  id:2,
+  title:"Sintel",
+  type:"Filme",
+  category:"Fantasia",
+  year:"2010",
+  symbol:"🐉",
+  description:"Uma jovem aventureira embarca em uma jornada fantástica em busca de seu pequeno dragão.",
+  video:"",
+  source:"https://durian.blender.org/",
+  credits:"Blender Foundation. Confira a licença e as condições de exibição na fonte oficial."
+ },
+ {
+  id:3,
+  title:"Tears of Steel",
+  type:"Filme",
+  category:"Ficção científica",
+  year:"2012",
+  symbol:"🤖",
+  description:"Uma produção de ficção científica criada pelo projeto aberto da Blender Foundation.",
+  video:"",
+  source:"https://mango.blender.org/",
+  credits:"Blender Foundation. Confira a licença e as condições de exibição na fonte oficial."
+ },
+ {
+  id:4,
+  title:"Caminandes",
+  type:"Filme",
+  category:"Animação",
+  year:"2013",
+  symbol:"🦙",
+  description:"Uma divertida aventura animada de uma lhama em busca de comida e diversão.",
+  video:"",
+  source:"https://studio.blender.org/films/",
+  credits:"Consulte a licença da produção antes de disponibilizar o vídeo."
+ }
 ];
-let category="Todos",favorites=JSON.parse(localStorage.getItem("cinevp-favs")||"[]"),onlyFav=false;
+
+const series = [];
+let category="Todos";
+let page="inicio";
+let favorites=JSON.parse(localStorage.getItem("cinevp_favs")||"[]");
+
+function setPage(value){
+ page=value;
+ document.getElementById("heading").textContent=
+ value==="favoritos"?"Meus favoritos":"Em destaque";
+ render();
+}
+
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll(".filters button")
+ .forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+
 function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=movies.filter(m=>(category==="Todos"||m.category===category)&&(!onlyFav||favorites.includes(m.id))&&(m.title.toLowerCase().includes(q)||m.category.toLowerCase().includes(q)));
- document.getElementById("listTitle").textContent=onlyFav?"Meus favoritos":category==="Todos"?"Em destaque":category;
- document.getElementById("count").textContent=list.length+" título(s)";
- document.getElementById("catalog").innerHTML=list.length?list.map(m=>`<article class="card"><div class="poster"><span class="symbol">${m.symbol}</span></div><div class="card-body"><span class="tag">${m.category.toUpperCase()}</span><h3>${m.title}</h3><div class="meta">${m.year} • ${m.type}</div><div class="actions"><button class="watch" onclick="openMovie(${m.id})">${m.play?"▶ ASSISTIR":"EM BREVE"}</button><button class="fav" aria-label="Favoritar ${m.title}" onclick="toggleFav(${m.id})">${favorites.includes(m.id)?"♥":"♡"}</button></div></div></article>`).join(""):'<div class="empty">Nenhum título encontrado.</div>';
+ const term=document.getElementById("search").value.toLowerCase();
+ let data=[...movies,...series];
+
+ if(page==="favoritos"){
+  data=data.filter(m=>favorites.includes(m.id));
+ }
+ if(category!=="Todos"){
+  data=data.filter(m=>
+   category==="Séries"?m.type==="Série":m.category===category
+  );
+ }
+ data=data.filter(m=>
+  m.title.toLowerCase().includes(term)||
+  m.description.toLowerCase().includes(term)
+ );
+
+ document.getElementById("count").textContent=
+ data.length+" título(s)";
+
+ document.getElementById("grid").innerHTML=data.length?
+ data.map(m=>`
+ <article class="card">
+  <div class="poster">
+   <span class="tag">${m.type}</span>
+   <span class="symbol">${m.symbol}</span>
+  </div>
+  <div class="info">
+   <h3>${m.title}</h3>
+   <p>${m.year} • ${m.category}</p>
+   <div class="actions">
+    <button class="watch" onclick="openMovie(${m.id})">▶ VER</button>
+    <button class="fav" onclick="toggleFav(${m.id})">
+     ${favorites.includes(m.id)?"♥":"♡"}
+    </button>
+   </div>
+  </div>
+ </article>`).join(""):
+ '<div class="empty">Nenhum título encontrado.</div>';
 }
-function setCategory(c,el){category=c;onlyFav=false;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
-function showAll(){onlyFav=false;category="Todos";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.cat==="Todos"));render()}
-function showFavorites(){onlyFav=true;render()}
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("cinevp-favs",JSON.stringify(favorites));render()}
-function openMovie(id){const m=movies.find(x=>x.id===id);if(!m.play){alert("Este título é apenas uma demonstração. Vamos adicionar conteúdo autorizado nesta área.");return}playMovie()}
-function playMovie(){document.getElementById("playerTitle").textContent="Big Buck Bunny";document.getElementById("player").showModal();document.getElementById("video").play().catch(()=>{})}
+
+function toggleFav(id){
+ if(favorites.includes(id)){
+  favorites=favorites.filter(x=>x!==id);
+ }else{
+  favorites.push(id);
+ }
+ localStorage.setItem("cinevp_favs",JSON.stringify(favorites));
+ render();
+}
+
+function openMovie(id){
+ const m=[...movies,...series].find(x=>x.id===id);
+ if(!m)return;
+
+ document.getElementById("modalTitle").textContent=m.title;
+ document.getElementById("modalDescription").textContent=m.description;
+ document.getElementById("credits").textContent=m.credits;
+
+ let area=document.getElementById("playerArea");
+
+ if(m.video){
+  area.innerHTML=`
+   <video controls playsinline preload="metadata">
+    <source src="${m.video}" type="video/mp4">
+    Seu navegador não conseguiu reproduzir este vídeo.
+   </video>`;
+ }else{
+  area.innerHTML=`
+   <p>Este título ainda não possui um vídeo autorizado configurado no Cine VP.</p>
+   <a class="link" href="${m.source}" target="_blank" rel="noopener">
+    VISITAR FONTE OFICIAL ↗
+   </a>`;
+ }
+
+ document.getElementById("modal").classList.add("show");
+}
+
+function closeModal(){
+ const video=document.querySelector("#playerArea video");
+ if(video)video.pause();
+ document.getElementById("modal").classList.remove("show");
+ document.getElementById("playerArea").innerHTML="";
+}
+
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+
 render();
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
 </script>
 </body>
 </html>
